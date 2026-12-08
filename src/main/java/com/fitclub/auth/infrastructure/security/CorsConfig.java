@@ -15,12 +15,8 @@ public class CorsConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        config.setAllowedOrigins(List.of(
-                "http://localhost:5173",
-                "http://127.0.0.1:5173",
-                "http://localhost:3000",
-                "http://127.0.0.1:3000"
-        ));
+        // Cualquier origen puede llamar a la API (la autenticacion va por el header Bearer, no por cookies)
+        config.setAllowedOrigins(List.of("*"));
 
         config.setAllowedMethods(List.of(
                 "GET",
@@ -31,17 +27,13 @@ public class CorsConfig {
                 "OPTIONS"
         ));
 
-        config.setAllowedHeaders(List.of(
-                "Authorization",
-                "Content-Type",
-                "Accept"
-        ));
+        config.setAllowedHeaders(List.of("*"));
 
         config.setExposedHeaders(List.of(
                 "Authorization"
         ));
 
-        config.setAllowCredentials(true);
+        // Sin credenciales: Spring no permite "*" como origen junto con allowCredentials(true)
         config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
